@@ -88,9 +88,9 @@ function FirstScreen() {
   );
 }
 
-function TelegramLink({ href, text }: { href: string; text: { muted: string; brand: string } }) {
+function TelegramLink({ href, text, className = "" }: { href: string; text: { muted: string; brand: string }; className?: string }) {
   return (
-    <p className="ds-text-body-2">
+    <p className={`ds-text-body-2 ${className}`}>
       <a href={href} target="_blank" rel="noopener noreferrer" className="rounded-(--ds-radius-control-xs)">
         <span className="text-(--ds-color-fg-secondary)">{text.muted}</span>{" "}
         <span className="text-(--ds-color-fg-brand)">{sayEnglish(text.brand)}</span>
@@ -152,7 +152,7 @@ function Live() {
             <Head eyebrow={live.eyebrow} heading={live.heading} wide />
           </div>
           <p className="ds-text-body-2">{say(live.text)}</p>
-          <TelegramLink href={TELEGRAM_CHANNEL_URL} text={ABOUT.channel} />
+          <TelegramLink href={TELEGRAM_CHANNEL_URL} text={ABOUT.channel} className="max-desk:py-(--ds-space-mobile-5)" />
         </div>
       </div>
     </section>
