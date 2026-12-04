@@ -105,6 +105,7 @@
       height: 68px;
       margin: var(--ds-space-8) var(--ds-space-24) 0;
       padding: var(--ds-space-8);
+      padding-left: var(--ds-space-20);
       border-radius: 28px;
     }
   }
