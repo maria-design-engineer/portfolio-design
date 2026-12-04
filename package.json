@@ -10,7 +10,7 @@
   "dependencies": {
     "ds": "https://github.com/maria-design-engineer/portfolio-ds/releases/download/v1.1.12/ds-1.1.12.tgz",
     "motion": "14.0.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
