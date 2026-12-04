@@ -152,7 +152,7 @@ function Live() {
             <Head eyebrow={live.eyebrow} heading={live.heading} wide />
           </div>
           <p className="ds-text-body-2">{say(live.text)}</p>
-          <TelegramLink href={TELEGRAM_CHANNEL_URL} text={ABOUT.channel} className="max-desk:py-(--ds-space-mobile-5)" />
+          <TelegramLink href={TELEGRAM_CHANNEL_URL} text={ABOUT.channel} className="py-(--ds-space-mobile-5) desk:py-(--ds-space-8)" />
         </div>
       </div>
     </section>
