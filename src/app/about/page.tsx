@@ -73,7 +73,7 @@ function FirstScreen() {
             <h1 className="ds-text-h1">{ABOUT.name}</h1>
           </div>
           <p className="ds-text-body-2">{say("Более 6 лет я проектирую пользовательский опыт в продуктах со сложной структурой, бизнес-составляющей, аналитикой и данными")}</p>
-          <p className="ds-text-body-2">Стараюсь сделать жизнь пользователей удобнее или хотя бы понятнее</p>
+          <p className="ds-text-body-2">{say("Стараюсь сделать жизнь пользователей удобнее или хотя бы понятнее")}</p>
         </div>
         <div className="flex flex-col gap-(--ds-space-16) py-(--ds-space-mobile-5) desk:flex-row desk:items-center desk:py-(--ds-space-8)">
           <TelegramLink href={TELEGRAM_URL} text={ABOUT.write} />
