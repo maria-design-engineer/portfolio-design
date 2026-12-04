@@ -13,7 +13,7 @@ export default function AthleteCase() {
   return (
     <Page>
       <CaseMain>
-        <CaseHeader eyebrow={ATHLETE.year} title={ATHLETE.title} intro={ATHLETE.intro} media="athlete" coverSpoken={ATHLETE.coverSpoken} action={<CaseProductLink href="https://weightly.ru/login">Открыть приложение атлета</CaseProductLink>} say={say} />
+        <CaseHeader eyebrow={ATHLETE.year} title={ATHLETE.title} intro={ATHLETE.intro} media="athlete" coverSpoken={ATHLETE.coverSpoken} say={say} />
         <CaseColumns columns={ATHLETE.columns} say={say} />
         <CaseBody
           tocName={ATHLETE.tocName}
@@ -29,7 +29,14 @@ export default function AthleteCase() {
 }
 
 function Block({ block }: { block: AthleteBlock }) {
-  if (block.kind === "video") return <CaseVideo video={ATHLETE.video} />;
+  if (block.kind === "video") {
+    return (
+      <>
+        <CaseVideo video={ATHLETE.video} />
+        <CaseProductLink href="https://weightly.ru/login">Открыть приложение атлета</CaseProductLink>
+      </>
+    );
+  }
   return <JourneyMap />;
 }
 

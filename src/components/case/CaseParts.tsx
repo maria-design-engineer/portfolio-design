@@ -54,7 +54,7 @@ export function CaseMain({ children }: { children: ReactNode }) {
 // `status` — строка о том, в какой стадии проект, сразу под подзаголовком и в его виде: слой `status`
 // кейса тренера, этап 58. `note` — строка под обложкой, NDA у Geolog.
 // `cover` — обложка одной картинкой вместо экранов `media`: рамка `cover` кейса «Аналитический центр», Т72.
-export function CaseHeader({ eyebrow, title, intro, status, media, cover, coverMobile, coverSpoken, note, action, say = nbsp }: {
+export function CaseHeader({ eyebrow, title, intro, status, media, cover, coverMobile, coverSpoken, note, say = nbsp }: {
   eyebrow: string;
   title: string;
   intro: string;
@@ -65,7 +65,6 @@ export function CaseHeader({ eyebrow, title, intro, status, media, cover, coverM
   coverMobile?: { src: string; width: number; height: number };
   coverSpoken: string;
   note?: string;
-  action?: ReactNode;
   say?: Say;
 }) {
   const rounded = "rounded-(--ds-radius-mobile-20) desk:rounded-(--ds-radius-block-40)";
@@ -80,7 +79,6 @@ export function CaseHeader({ eyebrow, title, intro, status, media, cover, coverM
         <p className="ds-text-body-1 text-(--ds-color-fg-secondary)">{say(intro)}</p>
         {status ? <p className="ds-text-body-1 text-(--ds-color-fg-secondary)">{say(status)}</p> : null}
       </div>
-      {action}
       <div className="flex w-full max-w-[560px] flex-col gap-(--ds-space-mobile-10) desk:max-w-[1143px] desk:gap-(--ds-space-4)">
         {cover && coverMobile ? (
           <>
