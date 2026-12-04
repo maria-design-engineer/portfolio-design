@@ -23,12 +23,6 @@
     font-family: var(--ds-font-family-sans);
   }
 
-  /* Страница рассчитана на окно от 360 — spec.md, Т8. Уже она не сжимается, а прокручивается вбок:
-     решение Марии 2026-10-10. */
-  body {
-    min-width: 360px;
-  }
-
   /* Кольцо фокуса как у Button в ките: color/fg/focus, толщина 2, на 3 шире элемента. */
   a:focus-visible {
     outline: 2px solid var(--ds-color-fg-focus);
@@ -79,6 +73,12 @@
     background-color: color-mix(in srgb, var(--ds-color-bg-disabled) 50%, transparent);
     box-shadow: inset 0 0 0 1px var(--ds-line-50);
     backdrop-filter: blur(17px);
+  }
+
+  @media (width < 360px) {
+    .site-header[data-stuck='true'] .site-header__panel {
+      margin-inline: var(--ds-space-8);
+    }
   }
 
   @media (width >= 1024px) {
