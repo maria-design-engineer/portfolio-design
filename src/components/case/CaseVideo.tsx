@@ -24,6 +24,10 @@ export type CaseVideoText = {
   caption: string;
   pause: string;
   play: string;
+  /** Видео ждёт явного запуска, даже если системная настройка разрешает движение. */
+  manualPlay?: boolean;
+  /** Пропорции кадра, когда они отличаются от стандартной плашки. */
+  aspect?: number;
   /** `wide` — экран компьютера во всю плашку, кейс CRM; `phone` — экран телефона по центру плашки, кейс атлета;
    *  `browser` — окно браузера по центру плашки, кейс AI-агента. */
   shape: "wide" | "phone" | "browser";
@@ -51,7 +55,7 @@ export function CaseVideo({ video }: { video: CaseVideoText }) {
   const captionId = useId();
   // Посетитель сам остановил видео — оно не включается снова, пока он не нажмёт кнопку.
   const [stopped, setStopped] = useState(false);
-  // Посетитель сам запустил видео — при «уменьшить движение» оно играет только после этого.
+  // Ручной запуск и «уменьшить движение» ждут первого нажатия.
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [bigPlaying, setBigPlaying] = useState(false);
@@ -71,9 +75,8 @@ export function CaseVideo({ video }: { video: CaseVideoText }) {
     return () => watch.disconnect();
   }, []);
 
-  // Играет, пока видно, окно просмотра закрыто и посетитель его не остановил; при «уменьшить
-  // движение» — только после нажатия.
-  const wanted = onScreen && !open && !stopped && (!still || started);
+  const canPlay = started || (!still && !video.manualPlay);
+  const wanted = onScreen && !open && !stopped && canPlay;
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
@@ -161,7 +164,7 @@ export function CaseVideo({ video }: { video: CaseVideoText }) {
         open={open}
         onClose={collapse}
         name={video.caption}
-        aspect={ASPECT[video.shape]}
+        aspect={video.aspect ?? ASPECT[video.shape]}
         source={plate}
         back={back}
         row={
@@ -229,6 +232,7 @@ function Screen({ video, videoRef, playing, onPlaying, onPress, describedBy, cla
   return (
     <div
       className={`relative overflow-hidden ${className}`}
+      style={{ aspectRatio: video.aspect }}
       onPointerEnter={(event) => event.pointerType === "mouse" && setCursor(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && setCursor(false)}
       onPointerDown={(event) => {

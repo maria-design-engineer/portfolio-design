@@ -1,7 +1,8 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import { CaseFigure } from "@/components/case/CaseFigure";
-import { CaseBody, CaseColumns, CaseHeader, CaseMain, CaseMetrics, CaseOthers, type Say, sayEnglish } from "@/components/case/CaseParts";
+import { CaseBody, CaseColumns, CaseHeader, CaseMain, CaseMetrics, CaseOthers, CaseProductLink, type Say, sayEnglish } from "@/components/case/CaseParts";
+import { CaseVideo } from "@/components/case/CaseVideo";
 import { CaseSlider } from "@/components/case/CaseSlider";
 import { Page } from "@/components/Page";
 import { Spoken } from "@/components/Spoken";
@@ -53,6 +54,8 @@ export default function TrainerCase() {
 
 function Block({ block }: { block: TrainerBlock }) {
   if (block.kind === "slider") return <CaseSlider name={TRAINER.slider.name} slides={TRAINER.slider.slides} />;
+  if (block.kind === "video") return <CaseVideo video={TRAINER.video} />;
+  if (block.kind === "product-link") return <CaseProductLink href={TRAINER.productLink.href}>{TRAINER.productLink.label}</CaseProductLink>;
   const { src, alt, caption } = block.kind === "persona" ? TRAINER.persona : TRAINER.journeyMap;
   // Высота — у выгрузки втрое крупнее: 1728 и 1154.
   const height = block.kind === "persona" ? 576 : 1154 / 3;

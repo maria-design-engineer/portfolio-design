@@ -7,7 +7,7 @@ import { SITE_WITH_AGENTS_SIDE } from "./case-sides";
 import type { Slide } from "@/components/case/CaseSlider";
 
 /** Блоки кейса тренера сверх абзаца и списка. */
-export type TrainerBlock = { kind: "persona" } | { kind: "journey-map" } | { kind: "slider" };
+export type TrainerBlock = { kind: "persona" } | { kind: "journey-map" } | { kind: "slider" } | { kind: "video" } | { kind: "product-link" };
 
 export const TRAINER = {
   year: "2026",
@@ -53,6 +53,18 @@ export const TRAINER = {
       { src: asset("/case-trainer/slide-6-v1.png"), caption: "Шаблон с ошибками распознавания" },
     ] as Slide[],
   },
+  video: {
+    src: asset("/case-trainer/weightly-coach.mp4"),
+    poster: asset("/case-trainer/weightly-coach-poster.png"),
+    name: "Планирование тренировок в кабинете тренера",
+    caption: "Планирование тренировок в кабинете тренера",
+    pause: "Остановить видео",
+    play: "Запустить видео",
+    shape: "wide" as const,
+    manualPlay: true,
+    aspect: 1456 / 800,
+  },
+  productLink: { href: "https://weightly.ru/coach/login", label: "Открыть кабинет тренера" },
   sections: [
     {
       id: "problem",
@@ -139,9 +151,29 @@ export const TRAINER = {
           text: "Тренер ничего не теряет, удалённое он находит в архиве. AI только переносит документ тренера в шаблон. Планов он не составляет и советов не даёт.",
         },
         { kind: "journey-map" },
+      ],
+    },
+    {
+      id: "implemented",
+      eyebrow: "Реализовано",
+      heading: "Загрузка шаблонов и добавление в план",
+      body: [
         {
           kind: "text",
-          text: "В продукте это выглядит так. Тренер добавляет соревнования и видит, как годовой КПШ делится по циклам, неделям и дням. Потом пишет тренировки на день, правит методику под себя и загружает свои программы в шаблоны.",
+          text: "Тренер загружает в AI-чат шаблоны, которые раньше создавал в других инструментах. Чат распознаёт их, а тренер проверяет результат, вносит правки и сохраняет шаблоны. Затем он добавляет их в план тренировок.",
+        },
+        { kind: "video" },
+        { kind: "product-link" },
+      ],
+    },
+    {
+      id: "in-progress",
+      eyebrow: "В работе",
+      heading: "Тренер планирует циклы с опорой на методику",
+      body: [
+        {
+          kind: "text",
+          text: "Тренер добавляет соревнования и видит, как годовой КПШ распределяется по циклам, неделям и дням. Затем он составляет тренировки на день, адаптирует методику под себя и загружает свои программы как шаблоны.",
         },
         { kind: "slider" },
       ],

@@ -138,6 +138,18 @@ export function CaseViewer({ open, onClose, name, aspect, source, back, row, clo
       className={`case-viewer ${pager ? "case-viewer--pager" : ""}`}
       style={{ ["--viewer-aspect" as string]: aspect }}
       onKeyDown={(event) => {
+        if (event.key === "Tab") {
+          const stops = [...event.currentTarget.querySelectorAll<HTMLElement>("button, a[href], [tabindex]")]
+            .filter((element) => element.tabIndex >= 0 && element.offsetParent && !element.matches(":disabled") && !element.closest("[inert]"));
+          const first = stops[0];
+          const last = stops.at(-1);
+          const active = document.activeElement;
+          const wrap = !stops.some((stop) => stop === active) || (event.shiftKey ? active === first : active === last);
+          if (closing.current || wrap) {
+            event.preventDefault();
+            if (!closing.current) (event.shiftKey ? last : first)?.focus();
+          }
+        }
         if (!pager || closing.current) return;
         if (event.key === "ArrowLeft") pager.onPrev();
         if (event.key === "ArrowRight") pager.onNext();

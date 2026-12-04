@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CaseFigure } from "@/components/case/CaseFigure";
-import { CaseBody, CaseColumns, CaseHeader, CaseMain, CaseMetrics, CaseOthers, sayEnglish } from "@/components/case/CaseParts";
+import { CaseBody, CaseColumns, CaseHeader, CaseMain, CaseMetrics, CaseOthers, CaseProductLink, sayEnglish } from "@/components/case/CaseParts";
 import { CaseVideo } from "@/components/case/CaseVideo";
 import { Page } from "@/components/Page";
 import { type AthleteBlock, ATHLETE } from "@/content/case-athlete";
@@ -13,7 +13,7 @@ export default function AthleteCase() {
   return (
     <Page>
       <CaseMain>
-        <CaseHeader eyebrow={ATHLETE.year} title={ATHLETE.title} intro={ATHLETE.intro} media="athlete" coverSpoken={ATHLETE.coverSpoken} say={say} />
+        <CaseHeader eyebrow={ATHLETE.year} title={ATHLETE.title} intro={ATHLETE.intro} media="athlete" coverSpoken={ATHLETE.coverSpoken} action={<CaseProductLink href="https://weightly.ru/login">Открыть приложение атлета</CaseProductLink>} say={say} />
         <CaseColumns columns={ATHLETE.columns} say={say} />
         <CaseBody
           tocName={ATHLETE.tocName}
