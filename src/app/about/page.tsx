@@ -77,7 +77,7 @@ function FirstScreen() {
         </div>
         <div className="flex flex-col gap-(--ds-space-16) py-(--ds-space-mobile-5) desk:flex-row desk:items-center desk:py-(--ds-space-8)">
           <TelegramLink href={TELEGRAM_URL} text={ABOUT.write} />
-          <p className="ds-text-body-2 text-black">или WhatsApp +7 925 378-58-10</p>
+          <p className="ds-text-body-2 text-(--ds-color-fg-secondary)">или WhatsApp +7 925 378-58-10</p>
         </div>
       </div>
       {/* Фото 335 × 336 на десктопе, квадрат во всю колонку на мобилке — правка Марии 2026-10-17. */}
