@@ -1,0 +1,326 @@
+/* Порядок слоёв — README пакета ds: библиотека стоит после сброса Tailwind и до классов сайта. */
+@layer theme, base, ds, components, utilities;
+
+@import "tailwindcss";
+
+@theme {
+  /* Порог один — 1024, тот же, что у шрифтов ds: уже — мобильный макет. Других порогов у сайта нет. */
+  --breakpoint-*: initial;
+  --breakpoint-desk: 1024px;
+
+  /* Ширины из design-system-guide, «Адаптив главной»: блок 1440 на десктопе, колонка 560 на мобилке. */
+  --container-page: 1440px;
+  --container-column: 560px;
+}
+
+@layer base {
+  /* Сайт только светлый: тёмной темы в ките нет. `only light` не даёт браузеру телефона перекрашивать
+     страницу в тёмную самому — находка Марии 2026-10-26, сайт в Chrome на Android. */
+  html {
+    color-scheme: only light;
+    background: var(--ds-color-bg-default);
+    color: var(--ds-color-fg-primary);
+    font-family: var(--ds-font-family-sans);
+  }
+
+  /* Страница рассчитана на окно от 360 — spec.md, Т8. Уже она не сжимается, а прокручивается вбок:
+     решение Марии 2026-10-10. */
+  body {
+    min-width: 360px;
+  }
+
+  /* Кольцо фокуса как у Button в ките: color/fg/focus, толщина 2, на 3 шире элемента. */
+  a:focus-visible {
+    outline: 2px solid var(--ds-color-fg-focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Шапка. Два вида: обычный — слой `nav` макетов, прилипший — образцы `nav-sticky` и `nav-sticky-mobile`.
+     Место под шапку всегда высотой обычного вида: при смене вида страница под ней не сдвигается.
+     Переход — стикер `motion / Шапка nav`: 150 мс, ease-out. */
+  .site-header {
+    /* flow-root: верхний отступ панели остаётся внутри шапки, а не проваливается сквозь неё. */
+    display: flow-root;
+    height: 54px;
+    pointer-events: none;
+  }
+  .site-header__panel {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-mobile-10);
+    box-sizing: border-box;
+    height: 54px;
+    padding: var(--ds-space-mobile-10) var(--ds-space-8);
+    border-radius: 0 0 var(--ds-radius-mobile-40) var(--ds-radius-mobile-40);
+    background-color: var(--ds-color-bg-default);
+    box-shadow: inset 0 0 0 1px transparent;
+    pointer-events: auto;
+    transition:
+      margin 150ms ease-out,
+      padding 150ms ease-out,
+      height 150ms ease-out,
+      border-radius 150ms ease-out,
+      background-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+  .site-header__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: none;
+  }
+  .site-header[data-stuck='true'] .site-header__panel {
+    height: 44px;
+    margin: var(--ds-space-8) var(--ds-space-mobile-20) 0;
+    padding: var(--ds-space-mobile-5);
+    border-radius: 16px;
+    background-color: color-mix(in srgb, var(--ds-color-bg-disabled) 50%, transparent);
+    box-shadow: inset 0 0 0 1px var(--ds-line-50);
+    backdrop-filter: blur(17px);
+  }
+
+  @media (width >= 1024px) {
+    .site-header {
+      height: 100px;
+    }
+    .site-header__panel {
+      gap: var(--ds-space-24);
+      height: 100px;
+      padding: 0 var(--ds-space-32);
+      border-radius: 0 0 var(--ds-radius-block-64) var(--ds-radius-block-64);
+      background-color: var(--ds-color-bg-subtle);
+    }
+    .site-header__brand {
+      gap: 4px;
+    }
+    .site-header[data-stuck='true'] .site-header__panel {
+      height: 68px;
+      margin: var(--ds-space-8) var(--ds-space-24) 0;
+      padding: var(--ds-space-8);
+      border-radius: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__panel {
+      transition:
+        background-color 150ms ease-out,
+        box-shadow 150ms ease-out;
+    }
+  }
+
+}
+
+@layer components {
+  /* Меню бургера — окно `nav-menu-mobile`, Header.tsx: родной `dialog` во весь экран, паранджа 20%, окно
+     сверху, 8 от края, по бокам 21 — образец «Mobile 360 — меню открыто» `2219:18938`. Движение — то же, что
+     у окна формы, стикер `motion / mobile / Меню бургера` `2221:21926`: открытие 400 мс, паранджа 350 мс,
+     закрытие 240 мс; при «уменьшить движение» только прозрачность. Шире 1023 меню нет. */
+  .nav-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--ds-space-8) 21px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    /* Окно стоит внутри шапки, а шапка нажатий не принимает — `site-header`. */
+    pointer-events: auto;
+  }
+  .nav-menu[open] {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .nav-menu::backdrop {
+    background: color-mix(in srgb, var(--ds-ink-900) 20%, transparent);
+  }
+  html:has(.nav-menu[open]) {
+    overflow: hidden;
+  }
+  .nav-menu__panel {
+    width: 100%;
+    max-width: calc(var(--container-column) - 42px);
+  }
+  .nav-menu[data-phase='open']::backdrop {
+    animation: dialog-fade-in 350ms ease-out both;
+  }
+  .nav-menu[data-phase='open'] .nav-menu__panel {
+    animation: dialog-panel-in 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .nav-menu[data-phase='closing']::backdrop {
+    animation: dialog-fade-out 240ms ease-out both;
+  }
+  .nav-menu[data-phase='closing'] .nav-menu__panel {
+    animation: dialog-panel-out 240ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-menu[data-phase='open'] .nav-menu__panel {
+      animation-name: dialog-fade-in;
+    }
+    .nav-menu[data-phase='closing'] .nav-menu__panel {
+      animation-name: dialog-fade-out;
+    }
+  }
+
+  /* Картинка с тенью — экраны кейсов, картинки «Зачем» и «О команде», ScreenImage.tsx: пока файл
+     не загрузился, картинка прозрачна вместе с тенью и виден только фон под ней; загрузился — проявляется за 200 мс, ease-out. Решение Марии 2026-10-15: «пускай
+     сначала будет пусто, а потом появится и тень, и картинка». Прозрачность остаётся и при «уменьшить
+     движение» — commons/motion.md. Без JavaScript отметки о загрузке нет — экран виден сразу. */
+  .case-screen {
+    transition: opacity 200ms ease-out;
+  }
+  @media (scripting: enabled) {
+    .case-screen:not([data-loaded]) {
+      opacity: 0;
+    }
+  }
+
+  /* Просмотр картинки и видео кейса — этап 57. Паранджа и запрет прокрутки — как у окна формы.
+     Карточка облегает содержимое: на десктопе шириной 1160 и не выше окна — поля 24 вокруг; на мобилке
+     во всю ширину экрана. `--viewer-aspect` — ширина к высоте содержимого; под ним ряд с подписью:
+     16 + 42 + 16 на десктопе, 10 + 34 на мобилке. Рост карточки из плашки двигает Motion, CaseViewer.tsx. */
+  .case-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline: none;
+  }
+  .case-viewer[open] {
+    display: grid;
+    place-items: center;
+  }
+  .case-viewer::backdrop {
+    background: color-mix(in srgb, var(--ds-ink-900) 20%, transparent);
+  }
+  html:has(.case-viewer[open]) {
+    overflow: hidden;
+  }
+  .case-viewer__card {
+    width: min(100vw, (100svh - 44px) * var(--viewer-aspect));
+  }
+  @media (width >= 1024px) {
+    .case-viewer__card {
+      width: min(1160px, 100vw - 48px, (100svh - 48px - 74px) * var(--viewer-aspect));
+    }
+  }
+  /* Просмотр стопки: на мобилке под картинкой ещё счётчик и стрелки — ряд выше; на десктопе по краям экрана
+     стрелки — карточка оставляет им место. Рамки «Просмотр — стопка» `2170:90915` и `2170:92824`. */
+  .case-viewer--pager .case-viewer__card {
+    width: min(100vw, (100svh - 96px) * var(--viewer-aspect));
+  }
+  @media (width >= 1024px) {
+    .case-viewer--pager .case-viewer__card {
+      width: min(1160px, 100vw - 180px, (100svh - 48px - 74px) * var(--viewer-aspect));
+    }
+  }
+  .case-viewer[data-phase='open']::backdrop {
+    animation: dialog-fade-in 350ms ease-out both;
+  }
+  .case-viewer[data-phase='closing']::backdrop {
+    animation: dialog-fade-out 240ms ease-out both;
+  }
+
+  /* «Уменьшить движение»: элемент стоит в покое, что бы ни записала в его стиль анимация, —
+     и в разметке с сервера, где настройка неизвестна, и после загрузки скриптов. Стоит на всём,
+     что Motion двигает по прокрутке или с начального положения: сдвиг, масштаб, прозрачность
+     и доли пути `--lag`. Собственный наклон элемента задан свойством `rotate`, его правило не трогает.
+     `motion-still-line` — линия-шторка рисунка: рисунок открыт целиком. */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-still {
+      transform: none !important;
+      opacity: 1 !important;
+      --lag: 0 !important;
+      --lag-mob: 0 !important;
+    }
+    .motion-still-line {
+      stroke-dasharray: none !important;
+      stroke-dashoffset: 0 !important;
+      opacity: 1 !important;
+    }
+  }
+
+  /* Ряды, которые листаются пальцем на мобилке: у краёв экрана содержимое уходит в прозрачность
+     на последних 12 px — решение Марии 2026-10-10. Стоит на ряду плашек «Зачем» и на переключателе кейсов. */
+  .fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+
+}
+
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dialog-panel-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@layer components {
+  @media (width < 1024px) {
+    .site-header[data-case='true'] {
+      height: 98px;
+    }
+    .site-header[data-case='true'] .site-header__panel {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      height: 98px;
+    }
+    .site-header[data-case='true'][data-stuck='true'] .site-header__panel {
+      height: 88px;
+    }
+    .site-header[data-case='true'] .site-header__panel > nav {
+      display: none;
+    }
+    .site-header__case-contact {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+}
