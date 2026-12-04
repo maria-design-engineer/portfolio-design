@@ -30,7 +30,7 @@ export default function WorksPage() {
           <div className="relative px-(--ds-space-mobile-10) py-(--ds-space-mobile-20) desk:px-(--ds-space-32) desk:py-(--ds-space-64)">
             <ul role="list" className="relative flex flex-col gap-(--ds-space-mobile-10) desk:hidden">
               {PORTFOLIO_CASES.map((item) => (
-                <CaseItem key={item.id} item={item} device="mob" className="flex min-h-[524px] w-[calc(100%-var(--ds-space-mobile-10))]" />
+                <CaseItem key={item.id} item={item} device="mob" className="flex min-h-[524px] w-full" />
               ))}
             </ul>
             <ul role="list" className="relative hidden grid-cols-2 gap-(--ds-space-24) desk:grid">
